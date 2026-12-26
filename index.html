@@ -46,47 +46,23 @@ h2,h3{letter-spacing:-.025em;line-height:1.25}button,select,input:not([type=chec
 </style>
 <style>
 #statsPlayer{margin-bottom:.45rem}.player-game-log{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.5rem}.player-game-log>li{display:grid;gap:.15rem;margin:0;padding:.6rem .75rem;border:1px solid var(--edge);border-radius:9px;background:var(--panel);overflow-wrap:anywhere}.player-game-log>li>span{font-size:.88rem;font-variant-numeric:tabular-nums;font-weight:700}.player-game-win{color:var(--line)}.player-game-loss{color:var(--error)}#recentStatsFold .stat-fold .stat-explain{padding:0 .65rem}#recentStatsFold .player-game-log{padding:0 .65rem .15rem}</style>
-</head><body><script>
-  (function() {
-    // 1. SET YOUR PASSWORD HERE
-    const APP_PASSWORD = "Boontiong4B$$$"; 
-
-    // Stop here if this device is already unlocked
-    if (localStorage.getItem("pickleball_unlocked") === "true") return;
-
-    // Hide your scoreboard while locked
-    document.body.style.visibility = "hidden";
-
-    // Create the dark lock screen overlay
-    const overlay = document.createElement("div");
-    overlay.id = "pw-overlay";
-    overlay.style.cssText = "visibility:visible; position:fixed; inset:0; background:#111827; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999999; font-family:sans-serif; padding:20px; text-align:center;";
-    overlay.innerHTML = `
-      <h2 style="margin:0 0 8px 0; font-size:22px;">Pickleball @ Blk 48 Boon Tiong</h2>
-      <p style="margin:0 0 20px 0; color:#9ca3af; font-size:14px;">Enter password to view scoreboard</p>
-      <input type="password" id="pw-input" placeholder="Password" style="padding:12px; font-size:16px; border-radius:8px; border:1px solid #374151; background:#1f2937; color:#fff; margin-bottom:12px; width:240px; text-align:center; outline:none;" />
-      <button id="pw-btn" style="padding:12px 24px; font-size:16px; font-weight:bold; cursor:pointer; border-radius:8px; background:#2ea44f; color:#fff; border:none; width:240px;">Unlock</button>
-      <p id="pw-err" style="color:#f87171; margin-top:12px; display:none; font-size:14px;">Incorrect password</p>
-    `;
-    document.body.appendChild(overlay);
-
-    const input = document.getElementById("pw-input");
-    const btn = document.getElementById("pw-btn");
-    const err = document.getElementById("pw-err");
-
-    function check() {
-      if (input.value === APP_PASSWORD) {
-        localStorage.setItem("pickleball_unlocked", "true");
-        overlay.remove();
-        document.body.style.visibility = "visible";
-      } else {
-        err.style.display = "block";
-        input.value = "";
-        input.focus();
-      }
+<div id="pw-gate" style="position:fixed; inset:0; background:#111827; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2147483647; font-family:sans-serif; padding:20px; text-align:center;">
+  <h2 style="margin:0 0 8px 0; font-size:22px;">Pickleball @ Blk 4B Boon Tiong</h2>
+  <p style="margin:0 0 20px 0; color:#9ca3af; font-size:14px;">Enter password to view scoreboard</p>
+  <input type="password" id="pw-field" placeholder="Password" onkeydown="if(event.key==='Enter') unlockGate()" style="padding:12px; font-size:16px; border-radius:8px; border:1px solid #374151; background:#1f2937; color:#fff; margin-bottom:12px; width:240px; text-align:center;" />
+  <button type="button" onclick="unlockGate()" style="padding:12px 24px; font-size:16px; font-weight:bold; cursor:pointer; border-radius:8px; background:#2ea44f; color:#fff; border:none; width:240px;">Unlock</button>
+  <p id="pw-wrong" style="color:#f87171; margin-top:12px; display:none; font-size:14px;">Incorrect password</p>
+</div>
+<script>
+  function unlockGate() {
+    if (document.getElementById("pw-field").value === "Boontiong4B$$$") {
+      document.getElementById("pw-gate").style.display = "none";
+    } else {
+      document.getElementById("pw-wrong").style.display = "block";
     }
+  }
+</script>
 
-    btn.onclick = check;
     input.onkeydown = (e) => { if (e.key === "Enter") check(); };
   })();
 </script>
