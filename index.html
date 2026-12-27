@@ -59,6 +59,9 @@ h2,h3{letter-spacing:-.025em;line-height:1.25}button,select,input:not([type=chec
   header p{margin-block:.3rem}.gallery img{height:clamp(56px,17vw,100px)}
   #mobileDock{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--panel);border-top:1px solid var(--edge);box-shadow:0 -4px 18px #0002;padding:7px max(10px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
   #mobileDock button{min-height:48px;min-width:0;padding:.32rem .2rem;font-size:.875rem;overflow-wrap:anywhere}
+  #mobileDock button[aria-current="location"]{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:inset 0 -3px 0 var(--accent);font-weight:850}
+  #mobileDock button:active{filter:brightness(.82)}
+  #mobileDock button:focus-visible{outline:2px solid var(--line);outline-offset:2px}
   #mobileDock[data-keyboard]{display:none}
   input:not([type=checkbox],[type=radio]),select,textarea{font-size:16px;min-width:0;max-width:100%}
   input[type=date]{inline-size:100%;min-inline-size:0;display:block}
@@ -466,6 +469,8 @@ updatePool();$('masterDetails').open=state.pool.length<4;setTab('score');render(
   else {target=by('statsPanel').hidden?by('club'):by('competitionStatsFold');if(target.tagName==='DETAILS')target.open=true;}
   const focus=target.querySelector(':scope > h2, :scope > summary, [role="tab"][aria-selected="true"]')||target;
   if(!focus.matches('summary,button,[tabindex]'))focus.tabIndex=-1;
+  dock.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  button.setAttribute('aria-current','location');
   focus.focus({preventScroll:true});target.scrollIntoView({block:'start'});
  });
 })();
